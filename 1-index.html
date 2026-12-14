@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bol English</title>
+<meta name="description" content="Bolo English, galti karo, turant sudhaar suno. Wahi sawaal kuch der baad wapas aata hai.">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{
+  --bg:#0f1115; --card:#181c23; --card2:#1f242d; --line:#2a313c;
+  --txt:#f2f4f7; --dim:#9aa4b2; --acc:#5ce1a6; --acc2:#7cc4ff;
+  --warn:#ffcf6b; --bad:#ff8b8b; --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  font-size:17px;line-height:1.45;overscroll-behavior-y:contain}
+body{min-height:100vh;min-height:100dvh;padding:0 0 28px}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 0}
+h1{font-size:1.35rem;margin:0 0 2px;letter-spacing:-.02em}
+h2{font-size:1.02rem;margin:0 0 8px;font-weight:600;color:var(--dim);letter-spacing:.02em;text-transform:uppercase}
+p{margin:0 0 10px}
+.sub{color:var(--dim);font-size:.95rem;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px}
+.card.tight{padding:12px 14px}
+.row{display:flex;gap:10px;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.btn{display:block;width:100%;padding:15px 16px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line);font-weight:600;text-align:center;transition:transform .06s ease}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--acc);color:#07281c;border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.sm{padding:10px 12px;font-size:.92rem;width:auto;display:inline-block;border-radius:11px}
+.btn:disabled{opacity:.45}
+.mic{width:100%;aspect-ratio:1/1;max-height:none;border-radius:50%;background:var(--card2);
+  border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;margin:6px auto 0;font-weight:700;font-size:1.05rem;max-width:170px}
+.mic .glyph{font-size:2.1rem;line-height:1}
+.mic.on{border-color:var(--acc);background:#133227;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(92,225,166,.35)}70%{box-shadow:0 0 0 18px rgba(92,225,166,0)}100%{box-shadow:0 0 0 0 rgba(92,225,166,0)}}
+.q{font-size:1.5rem;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:2px 0 6px}
+.q-en{font-size:1rem;color:var(--dim)}
+.pill{display:inline-block;font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--card2);
+  border:1px solid var(--line);color:var(--dim);letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+.pill.rev{color:var(--warn);border-color:#4a3d1c;background:#241d0d}
+.pill.new{color:var(--acc2);border-color:#1d3a4a;background:#0d2028}
+.heard{font-size:1.12rem;line-height:1.45;background:var(--card2);border-radius:12px;padding:11px 13px;
+  border-left:3px solid var(--acc2);min-height:52px;white-space:pre-wrap}
+.heard.interim{color:var(--dim)}
+.lbl{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700;margin:14px 0 5px}
+.fix{background:#2a2110;border-left:3px solid var(--warn);border-radius:12px;padding:11px 13px}
+.fix .said{text-decoration:line-through;color:#c9a86a;font-size:.95rem}
+.fix .now{font-weight:700;margin-top:3px}
+.fix .why{font-size:.88rem;color:var(--dim);margin-top:5px}
+.nat{background:#10241d;border-left:3px solid var(--acc);border-radius:12px;padding:11px 13px}
+.nat .say{font-weight:700;font-size:1.05rem}
+.chipline{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:.82rem;padding:4px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
+.chip.hit{color:var(--acc);border-color:#1d4a38;background:#0d241b}
+.chip.miss{color:var(--bad);border-color:#4a2020;background:#240f0f}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--txt);background:var(--card2);
+  border:1px solid var(--line);border-radius:12px;padding:11px 12px;resize:vertical}
+.muted{color:var(--dim);font-size:.9rem}
+.tiny{font-size:.8rem;color:var(--dim)}
+.stats{display:flex;gap:8px;text-align:center}
+.stat{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:10px 6px}
+.stat b{display:block;font-size:1.25rem;line-height:1.2}
+.stat span{font-size:.72rem;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+nav.tabs{position:sticky;bottom:0;display:flex;gap:4px;background:rgba(15,17,21,.94);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));margin-top:14px}
+nav.tabs button{flex:1;padding:9px 4px;border-radius:11px;font-size:.8rem;color:var(--dim);font-weight:600}
+nav.tabs button.act{color:var(--txt);background:var(--card2)}
+.bar{height:6px;border-radius:99px;background:var(--card2);overflow:hidden;margin:10px 0 0}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.hide{display:none!important}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.kv:last-child{border-bottom:none}
+.kv .v{color:var(--dim);text-align:right;max-width:62%}
+.ok{color:var(--acc)} .no{color:var(--bad)} .wa{color:var(--warn)}
+ol.plan{margin:0;padding-left:20px} ol.plan li{margin-bottom:7px;font-size:.94rem}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.93rem}
+.item .t{font-weight:600}
+@media (prefers-color-scheme:light){
+  :root{--bg:#f6f4f0;--card:#fff;--card2:#f1efea;--line:#e0dcd4;--txt:#15181d;--dim:#6b7280;
+    --acc:#0f9d63;--acc2:#2b7fd4;--warn:#a06a00;--bad:#c0392b}
+  .fix{background:#fff8e6}.nat{background:#eafaf1}
+  nav.tabs{background:rgba(246,244,240,.95)}
+}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<noscript><p style="padding:20px">JavaScript chahiye is app ke liye.</p></noscript>
+<script>window.ITEMS_A = [
+// ---- INTRO ----
+{id:'i1',cat:'intro',hi:'Tumhara naam kya hai?',hiD:'तुम्हारा नाम क्या है?',en:"What's your name?",
+ ans:["My name is Zeeshan.","I'm Zeeshan."],keys:['name|named','i|my'],tip:'"Myself Zeeshan" galat hai. "I am Zeeshan" bolo.'},
+{id:'i2',cat:'intro',hi:'Tum kahan rehte ho?',hiD:'तुम कहाँ रहते हो?',en:"Where do you live?",
+ ans:["I live in Sikandarpur, in Uttar Pradesh.","I'm from a small town near Lucknow."],keys:['live|living|from','in|near']},
+{id:'i3',cat:'intro',hi:'Apne baare me do line bolo.',hiD:'अपने बारे में दो लाइन बोलो।',en:"Tell me about yourself in two lines.",
+ ans:["I'm 19 years old and I'm learning English.","I finished school last year and I'm preparing for my next step."],keys:['i|my','year|years|school|student']},
+{id:'i4',cat:'intro',hi:'Tum kya karte ho — padhai ya kaam?',hiD:'तुम क्या करते हो — पढ़ाई या काम?',en:"What do you do — study or work?",
+ ans:["I'm studying right now. I'm not working yet.","I finished school and I'm taking a break before college."],keys:['study|studying|student|school|college|work|working']},
+{id:'i5',cat:'intro',hi:'Ghar me kaun kaun hai?',hiD:'घर में कौन कौन है?',en:"Who do you live with?",
+ ans:["I live with my parents and my sister.","There are five people in my family."],keys:['mother|father|parents|sister|brother|family']},
+{id:'i6',cat:'intro',hi:'Tumhara favourite colour kya hai aur kyun?',hiD:'तुम्हारा फेवरेट कलर क्या है और क्यों?',en:"What's your favourite colour and why?",
+ ans:["My favourite colour is black because it looks simple.","I like blue. It feels calm to me."],keys:['colour|color|favourite|favorite','because|like']},
+// ---- DAILY ----
+{id:'d1',cat:'daily',hi:'Subah uthte hi tum kya karte ho?',hiD:'सुबह उठते ही तुम क्या करते हो?',en:"What do you do first thing in the morning?",
+ ans:["I check my phone first, then I brush my teeth.","I wake up at seven and make tea."],keys:['i|my','first|then|wake|check|brush']},
+{id:'d2',cat:'daily',hi:'Tum din me kitne ghante phone chalate ho?',hiD:'तुम दिन में कितने घंटे फोन चलाते हो?',en:"How many hours a day do you use your phone?",
+ ans:["I use my phone for about four hours a day.","Maybe five or six hours, mostly in the evening."],keys:['hour|hours|time','phone|use']},
+{id:'d3',cat:'daily',hi:'Tumhe kaunsa khana sabse zyada pasand hai?',hiD:'तुम्हें कौन सा खाना सबसे ज़्यादा पसंद है?',en:"What's your favourite food?",
+ ans:["I love biryani. My mother makes it on Sundays.","I like simple food, like dal and rice."],keys:['food|biryani|rice|dal|like|love']},
+{id:'d4',cat:'daily',hi:'Raat ko tum kitne baje sote ho?',hiD:'रात को तुम कितने बजे सोते हो?',en:"What time do you go to bed?",
+ ans:["I usually go to bed around midnight.","I sleep late, maybe at one in the morning."],keys:['sleep|bed|night|o|am|midnight|late']},
+{id:'d5',cat:'daily',hi:'Weekend pe tum kya karte ho?',hiD:'वीकेंड पर तुम क्या करते हो?',en:"What do you do on weekends?",
+ ans:["On weekends I play games and watch films.","I meet my friends or stay at home and rest."],keys:['weekend|saturday|sunday','play|meet|rest|watch|home']},
+{id:'d6',cat:'daily',hi:'Ghar ka kaam me tum kya karte ho?',hiD:'घर के काम में तुम क्या करते हो?',en:"What do you do around the house?",
+ ans:["I help with the dishes and cleaning my room.","I don't do much, but I bring the groceries."],keys:['help|clean|dishes|work|do']},
+{id:'d7',cat:'daily',hi:'Tum subah kaam pe ya class me kaise jaate ho?',hiD:'तुम सुबह काम पे या क्लास में कैसे जाते हो?',en:"How do you get to work or class?",
+ ans:["I go by bus. It takes about twenty minutes.","I walk, because it's close to my house."],keys:['bus|walk|bike|auto|train|cycle','go|take']},
+{id:'d8',cat:'daily',hi:'Aaj tumne kya khaya?',hiD:'आज तुमने क्या खाया?',en:"What did you eat today?",
+ ans:["I had roti and sabzi for lunch.","I only had tea and a biscuit this morning."],keys:['ate|had|eaten|eat','roti|rice|tea|lunch|morning']},
+// ---- STUDY / COLLEGE ----
+{id:'c1',cat:'study',hi:'Tumhara favourite subject kya tha school me?',hiD:'तुम्हारा फेवरेट सब्जेक्ट क्या था स्कूल में?',en:"What was your favourite subject at school?",
+ ans:["My favourite subject was English.","I liked maths because I was good at it."],keys:['subject|english|maths|math|science','favourite|favorite|liked']},
+{id:'c2',cat:'study',hi:'Tum English kyun seekh rahe ho?',hiD:'तुम इंग्लिश क्यों सीख रहे हो?',en:"Why are you learning English?",
+ ans:["I'm learning English because I want to grow online.","I want to speak to more people without fear."],keys:['because|want','english|speak|speaking|grow|job']},
+{id:'c3',cat:'study',hi:'Tum English kahan seekh rahe ho?',hiD:'तुम इंग्लिश कहाँ सीख रहे हो?',en:"Where are you learning English?",
+ ans:["I'm learning on my phone, mostly from videos.","I practise with an app every day."],keys:['phone|app|video|videos|youtube|online|class']},
+{id:'c4',cat:'study',hi:'Tumhara sabse mushkil subject kaunsa hai?',hiD:'तुम्हारा सबसे मुश्किल सब्जेक्ट कौन सा है?',en:"Which subject is the hardest for you?",
+ ans:["Maths is the hardest for me.","Science is difficult because I forget the formulas."],keys:['maths|math|science|english|subject','hard|hardest|difficult|tough']},
+{id:'c5',cat:'study',hi:'Tum aage kya karna chahte ho?',hiD:'तुम आगे क्या करना चाहते हो?',en:"What do you want to do next?",
+ ans:["I want to finish college and get a good job.","I'm not sure yet. I want to learn a skill first."],keys:['want|plan','job|college|skill|study|work']},
+{id:'c6',cat:'study',hi:'Exam ki taiyari kaise karte ho?',hiD:'एक्ज़ाम की तैयारी कैसे करते हो?',en:"How do you prepare for exams?",
+ ans:["I read my notes and then I test myself.","I study at night and revise in the morning."],keys:['study|read|revise|notes|practise|practice']},
+// ---- GAMES / HOBBIES ----
+{id:'g1',cat:'games',hi:'Tum kaunsa game sabse zyada khelte ho?',hiD:'तुम कौन सा गेम सबसे ज़्यादा खेलते हो?',en:"Which game do you play the most?",
+ ans:["I play Minecraft the most.","These days I play chess on my phone."],keys:['game|minecraft|chess|play','most|these|day|days']},
+{id:'g2',cat:'games',hi:'Tumhe wo game kyun pasand hai?',hiD:'तुम्हें वो गेम क्यों पसंद है?',en:"Why do you like that game?",
+ ans:["I like it because I can build anything I want.","It's fun and I can play it with my friends."],keys:['because|fun','build|friend|friends|play|like']},
+{id:'g3',cat:'games',hi:'Aakhri baar kab khela tha?',hiD:'आख़िरी बार कब खेला था?',en:"When did you last play it?",
+ ans:["I played it yesterday for two hours.","I played last night before sleeping."],keys:['yesterday|last|night|today|morning|evening']},
+{id:'g4',cat:'games',hi:'Chess me tumhara favourite move kaunsa hai?',hiD:'शतरंज में तुम्हारा फेवरेट मूव कौन सा है?',en:"What's your favourite chess opening?",
+ ans:["I usually start with the king's pawn.","I play the Sicilian as black."],keys:['pawn|sicilian|opening|move|start|usually']},
+{id:'g5',cat:'games',hi:'Reels banane me tumhe kya maza aata hai?',hiD:'रील्स बनाने में तुम्हें क्या मज़ा आता है?',en:"What do you enjoy about making reels?",
+ ans:["I enjoy editing. I like making the face look better.","I like it when people react to my edits."],keys:['edit|editing|making|like|enjoy']},
+{id:'g6',cat:'games',hi:'Tum konsi film last dekhi?',hiD:'तुम कौन सी फ़िल्म लास्ट देखी?',en:"Which film did you watch last?",
+ ans:["The last film I watched was an action movie.","I watched a comedy with my friends."],keys:['film|movie|watched','last|yesterday|night|friend']},
+{id:'g7',cat:'games',hi:'Tum kaunsa gaana sunte ho sabse zyada?',hiD:'तुम कौन सा गाना सुनते हो सबसे ज़्यादा?',en:"What kind of music do you listen to?",
+ ans:["I mostly listen to Hindi songs.","I like rap and a bit of pop."],keys:['music|song|songs|listen','hindi|rap|pop|english']},
+{id:'g8',cat:'games',hi:'Ghar par bore ho to kya karte ho?',hiD:'घर पर बोर हो तो क्या करते हो?',en:"What do you do when you're bored at home?",
+ ans:["I scroll on my phone or play a game.","I call my friends and talk for a while."],keys:['phone|game|play|call|friend|friends|watch']}
+];
+
+;
+window.ITEMS_B = [
+// ---- OPINIONS ----
+{id:'o1',cat:'opinion',hi:'English aana kyun zaroori hai?',hiD:'इंग्लिश आना क्यों ज़रूरी है?',en:"Why is English important?",
+ ans:["English opens more doors for work and study.","Most of the internet is in English, so it helps me learn."],keys:['because|help|open','work|job|study|internet|people|world']},
+{id:'o2',cat:'opinion',hi:'Phone achha hai ya bura — kya lagta hai?',hiD:'फोन अच्छा है या बुरा — क्या लगता है?',en:"Is the phone good or bad, in your opinion?",
+ ans:["I think the phone is good, but we use it too much.","It's useful, but it wastes my time."],keys:['think|good|bad|useful|waste','time|use|much|phone']},
+{id:'o3',cat:'opinion',hi:'Social media pe time waste hota hai kya?',hiD:'सोशल मीडिया पे टाइम वेस्ट होता है क्या?',en:"Does social media waste our time?",
+ ans:["Yes, it does. I lose an hour without noticing.","Sometimes, but I also learn things from it."],keys:['yes|sometimes|think|but','time|waste|lose|learn']},
+{id:'o4',cat:'opinion',hi:'Online paisa kamana asaan hai kya?',hiD:'ऑनलाइन पैसा कमाना आसान है क्या?',en:"Is it easy to earn money online?",
+ ans:["It's not easy. You need a real skill first.","Some people earn, but most give up early."],keys:['not|easy|difficult|hard','skill|money|earn|work|people']},
+{id:'o5',cat:'opinion',hi:'AI tools padhai me madad karte hain?',hiD:'एआई टूल्स पढ़ाई में मदद करते हैं?',en:"Do AI tools help with studying?",
+ ans:["They help me understand things faster.","They help, but I can't depend on them for everything."],keys:['help|helps|useful','understand|fast|depend|learn']},
+{id:'o6',cat:'opinion',hi:'English seekhne ka sabse achha tarika kya hai?',hiD:'इंग्लिश सीखने का सबसे अच्छा तरीका क्या है?',en:"What's the best way to learn English?",
+ ans:["Speaking every day is the best way.","I think listening first, then speaking, works best."],keys:['speak|speaking|listen|practice|practise|every|day']},
+{id:'o7',cat:'opinion',hi:'Tumhe sabse zyada kis cheez ka dar lagta hai?',hiD:'तुम्हें सबसे ज़्यादा किस चीज़ का डर लगता है?',en:"What are you most afraid of?",
+ ans:["I'm afraid of speaking English in front of people.","I'm scared of wasting my years doing nothing."],keys:['afraid|scared|fear','people|speak|english|waste|fail']},
+{id:'o8',cat:'opinion',hi:'Sheher me rehna behtar hai ya gaon me?',hiD:'शहर में रहना बेहतर है या गाँव में?',en:"Is it better to live in a city or a village?",
+ ans:["The city is better for work, but it's noisy.","I prefer a small town. Life is cheaper there."],keys:['city|town|village','better|prefer|work|quiet|noisy']},
+// ---- SITUATIONS ----
+{id:'s1',cat:'situation',hi:'Dukaan pe jaake ek kilo cheeni maango.',hiD:'दुकान पे जाके एक किलो चीनी माँगो।',en:"Ask a shopkeeper for a kilo of sugar.",
+ ans:["Excuse me, can I get a kilo of sugar, please?","Could you give me one kilo of sugar?"],keys:['sugar|kilo','please|can|could|get|give']},
+{id:'s2',cat:'situation',hi:'Restaurant me waiter ko bulao.',hiD:'रेस्टोरेंट में वेटर को बुलाओ।',en:"Call the waiter over in a restaurant.",
+ ans:["Excuse me, could we order now, please?","Can we have the menu, please?"],keys:['excuse|please|could|can','order|menu|waiter']},
+{id:'s3',cat:'situation',hi:'Raste ka pata poochho kisi ajnabi se.',hiD:'रास्ते का पता पूछो किसी अजनबी से।',en:"Ask a stranger for directions.",
+ ans:["Excuse me, how do I get to the bus stand?","Sorry, is the market this way?"],keys:['excuse|sorry|how|where','bus|market|station|way|get']},
+{id:'s4',cat:'situation',hi:'Phone pe kisi ko bolo ki tum baad me call karoge.',hiD:'फोन पे किसी को बोलो कि तुम बाद में कॉल करोगे।',en:"Tell someone on a call that you'll call them back later.",
+ ans:["I'm a bit busy right now. Can I call you back in ten minutes?","I'll call you back after lunch."],keys:['call|back','busy|later|after|minute|minutes']},
+{id:'s5',cat:'situation',hi:'Doctor ko bolo ki tumhe sardi aur bukhar hai.',hiD:'डॉक्टर को बोलो कि तुम्हें सर्दी और बुखार है।',en:"Tell a doctor you have a cold and a fever.",
+ ans:["I have a cold and a fever since yesterday.","I've had a fever for two days."],keys:['cold|fever','have|had|day|days|yesterday']},
+{id:'s6',cat:'situation',hi:'Interview me apna intro do.',hiD:'इंटरव्यू में अपना इंट्रो दो।',en:"Introduce yourself in a job interview.",
+ ans:["Good morning. My name is Zeeshan and I'm from Uttar Pradesh.","Hello, I'm Zeeshan. I finished school last year."],keys:['name|i','from|finished|school|good|hello']},
+{id:'s7',cat:'situation',hi:'Late hone ke liye sorry bolo.',hiD:'लेट होने के लिए सॉरी बोलो।',en:"Apologise for being late.",
+ ans:["Sorry I'm late. The traffic was terrible.","I'm really sorry for keeping you waiting."],keys:['sorry|apolog|apologise|apologize','late|waiting|traffic|minutes']},
+{id:'s8',cat:'situation',hi:'Kisi se madad maango.',hiD:'किसी से मदद माँगो।',en:"Ask someone for help.",
+ ans:["Could you help me with this, please?","Would you mind showing me how it works?"],keys:['help','could|can|would|please|mind']},
+{id:'s9',cat:'situation',hi:'Dost ko plan banao — kal milna hai.',hiD:'दोस्त को प्लान बनाओ — कल मिलना है।',en:"Make a plan with a friend to meet tomorrow.",
+ ans:["Are you free tomorrow evening? Let's meet at the market.","Let's meet tomorrow at six near the tea shop."],keys:['tomorrow|evening|meet','free|plan|time|six|market']},
+{id:'s10',cat:'situation',hi:'Politely complain karo ki khana thanda tha.',hiD:'पॉलाइटली कंप्लेन करो कि खाना ठंडा था।',en:"Politely complain that the food was cold.",
+ ans:["Sorry, the food is a bit cold. Could you warm it up?","Excuse me, my food came cold. Can you change it, please?"],keys:['food|cold','sorry|excuse|could|can|please|change']},
+// ---- PAST / FUTURE ----
+{id:'p1',cat:'past',hi:'Tumhari aakhri trip kahan ki thi?',hiD:'तुम्हारी आख़िरी ट्रिप कहाँ की थी?',en:"Where did you go on your last trip?",
+ ans:["I went to Lucknow with my family last year.","My last trip was to a hill station with my cousins."],keys:['went|trip|travel','lucknow|family|year|hill|city']},
+{id:'p2',cat:'past',hi:'Tumhari zindagi ka sabse achha din kaunsa tha?',hiD:'तुम्हारी ज़िंदगी का सबसे अच्छा दिन कौन सा था?',en:"What was the best day of your life?",
+ ans:["The best day was when my exam results came out.","I remember a day when I won a chess match."],keys:['best|day','when|was|won|result']},
+{id:'p3',cat:'past',hi:'Agle saal tum kya karna chahte ho?',hiD:'अगले साल तुम क्या करना चाहते हो?',en:"What do you want to do next year?",
+ ans:["Next year I want to join a good college.","I want to speak English without stopping."],keys:['next|year','want|college|join|speak|english']},
+{id:'p4',cat:'past',hi:'Tumhara dream job kya hai?',hiD:'तुम्हारा ड्रीम जॉब क्या है?',en:"What's your dream job?",
+ ans:["I want to be a content creator.","My dream job is something with computers."],keys:['job|dream|want|work','creator|computer|content|be']},
+{id:'p5',cat:'past',hi:'Tumne koi badi galti ki hai? Kya seekha?',hiD:'तुमने कोई बड़ी गलती की है? क्या सीखा?',en:"Have you made a big mistake? What did you learn?",
+ ans:["I wasted a year doing nothing. I learnt to start early.","I trusted someone too fast, and I learnt to be careful."],keys:['mistake|waste|learnt|learned','early|careful|year|start']},
+{id:'p6',cat:'past',hi:'Kal tum kya karoge?',hiD:'कल तुम क्या करोगे?',en:"What will you do tomorrow?",
+ ans:["Tomorrow I'll study for two hours and then meet a friend.","I'll go to my class and come back home in the evening."],keys:['tomorrow|will','study|class|meet|home|go']},
+// ---- DESCRIBE ----
+{id:'x1',cat:'describe',hi:'Apna kamra describe karo.',hiD:'अपना कमरा डिस्क्राइब करो।',en:"Describe your room.",
+ ans:["My room is small. There's a bed, a table and a fan.","My room has one window and a lot of light."],keys:['room|bed|table|window|small|big','there|has']},
+{id:'x2',cat:'describe',hi:'Apne best friend ko describe karo.',hiD:'अपने बेस्ट फ्रेंड को डिस्क्राइब करो।',en:"Describe your best friend.",
+ ans:["My best friend is tall and very funny.","He's quiet, but he always helps me."],keys:['friend|he|she','tall|funny|quiet|help|kind']},
+{id:'x3',cat:'describe',hi:'Aaj ka mausam kaisa hai?',hiD:'आज का मौसम कैसा है?',en:"What's the weather like today?",
+ ans:["It's cold and a little cloudy today.","It's hot outside, maybe thirty degrees."],keys:['weather|hot|cold|cloudy|sunny|rain','today|it']},
+{id:'x4',cat:'describe',hi:'Apna phone describe karo.',hiD:'अपना फोन डिस्क्राइब करो।',en:"Describe your phone.",
+ ans:["I have a realme phone. It's fast and the battery lasts all day.","It's a cheap phone, but the camera is good."],keys:['phone|battery|camera','fast|good|cheap|old|new|day']},
+{id:'x5',cat:'describe',hi:'Ek photo describe karo jo tumhare paas hai.',hiD:'एक फोटो डिस्क्राइब करो जो तुम्हारे पास है।',en:"Describe a photo you have.",
+ ans:["It's a photo of me and my friends at a wedding.","There's a picture of my family in front of our house."],keys:['photo|picture','me|family|friend|friends|house|wedding']},
+{id:'x6',cat:'describe',hi:'Apni city ke baare me batao.',hiD:'अपनी सिटी के बारे में बताओ।',en:"Tell me about your city.",
+ ans:["My city is busy and a bit noisy, but I like it.","It's a small town. Everyone knows everyone."],keys:['city|town','busy|noisy|small|like|people']}
+];
+
+;
+// Common Indian-English patterns -> natural English. [pattern, replacement, why]
+window.RULES = [
+[/\bmyself\s+([a-z]+)\b/gi, "I'm $1", '"Myself Zeeshan" English nahi hai. "I\'m Zeeshan" ya "My name is Zeeshan".'],
+[/\bi am having\b/gi, 'I have', 'Cheez ya feeling ke liye "I have" — "I am having" nahi.'],
+[/\bi was having\b/gi, 'I had', 'Past me "I had".'],
+[/\bare having\b/gi, 'have', '"We have a problem", not "we are having".'],
+[/\bdiscuss about\b/gi, 'discuss', '"Discuss" ke baad "about" nahi aata.'],
+[/\bsince\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(year|years|month|months|day|days|hour|hours)\b/gi, 'for $1 $2', 'Time ki length ke saath "for" — "since" sirf shuruaat ke point ke saath.'],
+[/\bsince\s+(\d+)\s*(yrs?)\b/gi, 'for $1 years', 'Length of time = "for".'],
+[/\bdid\s+(you|he|she|they|we|i)\s+(went|came|ate|saw|took|made|gave|got|said|told|bought)\b/gi, 'did $1 go', 'Did ke baad verb ki first form: "did you go", "did you eat".'],
+[/\bdidn'?t\s+(went|came|ate|saw|took|made|gave|got|said|told|bought)\b/gi, "didn't go", "Didn't ke baad first form: \"didn't go\"."],
+[/\bi\s+(didn'?t|don'?t|doesn'?t)\s+knew\b/gi, "I didn't know", '"Knew" nahi, "know".'],
+[/\bone of my (friend|brother|sister|cousin|teacher)\b/gi, 'one of my $1s', '"One of my friends" — plural chahiye.'],
+[/\bi am agree\b/gi, 'I agree', '"Agree" khud verb hai. "I agree".'],
+[/\bi am not agree\b/gi, "I don't agree", '"I don\'t agree".'],
+[/\bwhat is your good name\b/gi, "what's your name", 'English me "good name" nahi bolte — "What\'s your name?".'],
+[/\bout of station\b/gi, 'out of town', 'English me "out of town" bolte hain.'],
+[/\bdo the needful\b/gi, "do what's needed", '"Do the needful" purana office English hai. "Please do what\'s needed".'],
+[/\bprepone\b/gi, 'move up', '"Prepone" real word nahi hai — "move it up" ya "bring it forward".'],
+[/\bpass(ing)? out\b/gi, 'graduating', 'College khatam karne ke liye "graduating".'],
+[/\bi have a doubt\b/gi, 'I have a question', 'Class me "doubt" nahi, "question".'],
+[/\bhow much (marks|people|students|friends|days|hours|times)\b/gi, 'how many $1', 'Gine jaane wali cheez ke liye "how many".'],
+[/\bmore better\b/gi, 'better', '"Better" already comparative hai.'],
+[/\bmost best\b/gi, 'best', '"Best" ke pehle "most" nahi.'],
+[/\b(revert|return)\s+back\b/gi, 'reply', '"Revert back" nahi — "reply" ya "get back to me".'],
+[/\bam not knowing\b/gi, "don't know", '"I don\'t know".'],
+[/\bi am understanding\b/gi, 'I understand', '"I understand" — continuous nahi.'],
+[/\bwhat you are doing\b/gi, 'what are you doing', 'Question me verb pehle: "what are you doing".'],
+[/\bwhere you are going\b/gi, 'where are you going', 'Question me verb pehle: "where are you going".'],
+[/\bwhere you (live|stay)\b/gi, 'where do you $1', '"Where do you live?".'],
+[/\bhe don'?t\b/gi, "he doesn't", 'He/she/it ke saath "doesn\'t".'],
+[/\bshe don'?t\b/gi, "she doesn't", 'He/she/it ke saath "doesn\'t".'],
+[/\bpeoples\b/gi, 'people', '"People" already plural hai.'],
+[/\btell me about you\b/gi, 'tell me about yourself', 'Interview me "tell me about yourself".'],
+[/\bi am from ([a-z]+) only\b/gi, "I'm from $1", 'Sentence ke end me "only" nahi lagate.'],
+[/\bi am go\b/gi, 'I go', 'Two verbs nahi — "I go".'],
+[/\bwhat is the time\b/gi, "what's the time", 'Theek hai, par natural: "What time is it?".'],
+[/\bgood name\b/gi, 'name', 'Bas "name" kaafi hai.'],
+[/\bi didn'?t got\b/gi, "I didn't get", 'Didn\'t ke baad "get".'],
+[/\bwe are having\b/gi, 'we have', '"We have" — possession ke liye.'],
+[/\btoo much (hot|cold|good|bad)\b/gi, 'very $1', '"Too much" ke bajaye "very" — ya "too hot" bina "much".'],
+[/\bgiving an exam\b/gi, 'taking an exam', 'Exam "take" hota hai, "give" nahi (English me).'],
+[/\bgive (an|the) exam\b/gi, 'take $1 exam', 'Exam "take" hota hai.'],
+[/\bkindly\b/gi, 'please', '"Kindly" thoda purana lagta hai — "please" natural hai.'],
+[/\bsame to same\b/gi, 'the same', '"Same to same" nahi bolte.'],
+[/\bno need of\b/gi, 'no need for', '"No need for".'],
+[/\bdiscuss with you\b/gi, 'talk to you', '"Discuss with you" chalega, par "talk to you" zyada natural.']
+];
+window.FILLERS = ['umm','um','uhh','uh','err','hmm','matlab','actually','basically','like'];
+
+;
+const ITEMS = (window.ITEMS_A||[]).concat(window.ITEMS_B||[]);
+const KEY = 'bolEnglish.v1';
+const DAY = 86400000;
+
+const STORE = {
+  items:{}, streak:{days:[],last:0}, settings:{promptLang:'hi',rate:0.95,showEn:true},
+  stats:{answers:0,sessions:0,started:0}
+};
+
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw){ const o = JSON.parse(raw);
+    STORE.items = o.items||{}; STORE.streak = o.streak||STORE.streak;
+    STORE.settings = Object.assign({},STORE.settings,o.settings||{});
+    STORE.stats = Object.assign({},STORE.stats,o.stats||{});
+  } }catch(e){ console.warn('storage read failed', e); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(STORE)); }catch(e){ console.warn('storage write failed', e); } }
+
+// ---------- scheduling ----------
+function nextGap(box){
+  const mins = [[0.5,1.5],[2,6],[12,35],[180,720],[2880,10080]][Math.min(box,4)];
+  const m = mins[0] + Math.random()*(mins[1]-mins[0]);
+  return Math.round(m*60000);
+}
+function record(id, score){
+  const s = STORE.items[id] || (STORE.items[id] = {box:0,due:0,seen:false,asked:0,right:0,best:0});
+  s.seen = true; s.asked++; s.last = Date.now(); s.best = Math.max(s.best||0, score);
+  if(score >= 0.6){ s.box = Math.min(4,(s.box||0)+1); s.right++; }
+  else { s.box = Math.max(0,(s.box||0)-1); }
+  s.due = Date.now() + nextGap(s.box);
+  STORE.stats.answers++;
+  save();
+  return s;
+}
+function dueNow(){ const t=Date.now(); return ITEMS.filter(i=>{const s=STORE.items[i.id]; return s&&s.seen&&s.due<=t;}); }
+function unseen(){ return ITEMS.filter(i=>{const s=STORE.items[i.id]; return !s||!s.seen;}); }
+function pick(){
+  const due = dueNow(), fresh = unseen();
+  if(due.length && (Math.random() < 0.7 || !fresh.length)) return {item: due[Math.floor(Math.random()*due.length)], review:true};
+  if(fresh.length) return {item: fresh[Math.floor(Math.random()*fresh.length)], review:false};
+  return {item: ITEMS[Math.floor(Math.random()*ITEMS.length)], review:true, extra:true};
+}
+
+// ---------- text ----------
+const STOP = new Set('a an the i my me you your he she it we they is am are was were be been do does did have has had will would can could should to of in on at for with and or but so that this these those not no yes there here about very just really also'.split(' '));
+function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9\s']/g,' ').replace(/\s+/g,' ').trim(); }
+function toks(s){ return norm(s).split(' ').filter(Boolean); }
+function keyHit(key, words){
+  const alts = key.split('|');
+  return alts.some(a => words.has(a) || words.has(a.replace(/s$/,'')));
+}
+function score(item, heard){
+  const w = new Set(toks(heard));
+  const hits = item.keys.filter(k => keyHit(k, w));
+  const miss = item.keys.filter(k => !keyHit(k, w));
+  const keyScore = item.keys.length ? hits.length/item.keys.length : 0;
+  const target = new Set();
+  item.ans.forEach(a => toks(a).forEach(t => { if(!STOP.has(t) && t.length>1) target.add(t); }));
+  let ov = 0; target.forEach(t => { if(w.has(t) || w.has(t.replace(/s$/,''))) ov++; });
+  const ovScore = target.size ? Math.min(1, (ov/target.size)*1.7) : 0;
+  const s = 0.7*keyScore + 0.3*ovScore;
+  return {score: Math.min(1, s), hits, miss, keyScore, words: toks(heard).length};
+}
+function applyRules(text){
+  let out = text, fixes = [];
+  window.RULES.forEach(([re, to, why]) => {
+    const before = out;
+    out = out.replace(re, to);
+    if(out !== before) fixes.push({why});
+  });
+  out = out.replace(/\s+/g,' ').trim();
+  out = out.charAt(0).toUpperCase() + out.slice(1);
+  out = out.replace(/([.!?]\s+)([a-z])/g, (m,a,b)=>a+b.toUpperCase());
+  if(!/[.!?]$/.test(out)) out += '.';
+  return {text: out, fixes};
+}
+function fillers(text){
+  const t = toks(text); const c = {};
+  t.forEach(x => { if(window.FILLERS.includes(x)) c[x]=(c[x]||0)+1; });
+  return c;
+}
+
+;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const TTS = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+let VOICES = [];
+function loadVoices(){ try{ VOICES = TTS ? (TTS.getVoices()||[]) : []; }catch(e){ VOICES = []; } }
+if(TTS){ loadVoices(); TTS.addEventListener && TTS.addEventListener('voiceschanged', loadVoices); }
+
+function pickVoice(lang){
+  const L = lang.toLowerCase();
+  const base = L.split('-')[0];
+  const rank = v => {
+    const vl = (v.lang||'').toLowerCase();
+    let r = 99;
+    if(vl === L) r = 0;
+    else if(vl.replace('_','-') === L) r = 1;
+    else if(vl.startsWith(base + '-in')) r = 2;
+    else if(vl === base) r = 3;
+    else if(vl.startsWith(base)) r = 4;
+    if(/google|natural|neural|network/i.test(v.name||'')) r -= 0.5;
+    return r;
+  };
+  const sorted = VOICES.slice().sort((a,b)=>rank(a)-rank(b));
+  return (sorted[0] && rank(sorted[0]) < 90) ? sorted[0] : null;
+}
+function hasVoice(lang){ return !!pickVoice(lang); }
+
+function speak(text, lang, rate){
+  return new Promise(resolve => {
+    if(!TTS){ resolve(false); return; }
+    try{ TTS.cancel(); }catch(e){}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    const v = pickVoice(lang);
+    if(v) u.voice = v;
+    u.rate = rate || 0.95;
+    u.pitch = 1;
+    let done = false;
+    const fin = ok => { if(!done){ done = true; resolve(ok); } };
+    u.onend = () => fin(true);
+    u.onerror = e => fin(e && e.error === 'interrupted');
+    try{ TTS.speak(u); }catch(e){ fin(false); }
+    setTimeout(()=>fin(true), Math.min(20000, 2500 + text.length*90));
+  });
+}
+function stopSpeak(){ try{ TTS && TTS.cancel(); }catch(e){} }
+
+;
+let S = { screen:'home', cur:null, review:false, phase:'idle', heard:'', interim:'', result:null, err:'',
+          session:null, recog:null, listening:false };
+
+const $view = () => document.getElementById('view');
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function todayKey(){ const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function streakDays(){
+  const days = new Set(STORE.streak.days||[]);
+  let n = 0; const d = new Date();
+  for(;;){ const k = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); if(!days.has(k)) break; n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function markToday(){
+  const k = todayKey(); const days = STORE.streak.days || (STORE.streak.days=[]);
+  if(!days.includes(k)){ days.push(k); if(days.length>400) days.splice(0,days.length-400); }
+  STORE.streak.last = Date.now(); save();
+}
+function dueCount(){ return dueNow().length; }
+function learnedCount(){ return ITEMS.filter(i=>STORE.items[i.id] && STORE.items[i.id].seen).length; }
+
+function shell(inner, tab){
+  return `<div class="wrap">${inner}</div>` +
+  `<nav class="tabs">
+     <button data-act="tab-home" class="${tab==='home'?'act':''}">Practice</button>
+     <button data-act="tab-review" class="${tab==='review'?'act':''}">Reviews ${dueCount()?'('+dueCount()+')':''}</button>
+     <button data-act="tab-settings" class="${tab==='settings'?'act':''}">Setup</button>
+   </nav>`;
+}
+
+function homeHTML(){
+  const st = streakDays(), due = dueCount(), seen = learnedCount();
+  const done = STORE.stats.answers;
+  return shell(`
+    <div class="between" style="margin:6px 0 14px">
+      <div><h1>Bol English</h1><p class="sub">Zor se bolo. Galti karo. Phir sudhaaro.</p></div>
+      <div style="text-align:right"><div style="font-size:1.5rem;font-weight:700">${st}🔥</div><div class="tiny">din streak</div></div>
+    </div>
+    <div class="stats" style="margin-bottom:14px">
+      <div class="stat"><b>${done}</b><span>jawab</span></div>
+      <div class="stat"><b>${seen}/${ITEMS.length}</b><span>sawaal</span></div>
+      <div class="stat"><b>${due}</b><span>due ab</span></div>
+    </div>
+    <div class="card">
+      <h2>5 minute drill</h2>
+      <p class="muted">Sawaal Hindi me suno, jawab English me bolo. App turant sudhaar dega, aur wahi sawaal kuch der baad bina bataye wapas aayega.</p>
+      <button class="btn primary" data-act="start">Shuru karo</button>
+    </div>
+    <div class="card">
+      <h2>Sirf review</h2>
+      <p class="muted">${due ? due+' sawaal abhi due hain. Wapas aane wale sawaal pehle.' : 'Abhi koi sawaal due nahi hai. Pehle drill karo, phir reviews aayenge.'}</p>
+      <button class="btn ghost" data-act="review" ${due?'':'disabled'}>${due? 'Review karo' : 'Kuch due nahi'}</button>
+    </div>
+    <div class="card tight">
+      <div class="kv"><span>Kaise chalega</span><span class="v">Sawaal → tum bologe → app sudhaarega → wahi sawaal baad me wapas</span></div>
+      <div class="kv"><span>Kya chahiye</span><span class="v">Chrome, internet, mic ki permission</span></div>
+    </div>
+  `, 'home');
+}
+
+function questionHTML(){
+  const it = S.cur, st = STORE.items[it.id];
+  const showFix = S.phase === 'graded' && S.result;
+  const heard = S.phase==='listening' ? (S.interim || '') : (S.heard || '');
+  const label = S.review ? `<span class="pill rev">wapas</span>` : `<span class="pill new">naya</span>`;
+  const nat = it.ans[0];
+  return shell(`
+    <div class="between" style="margin:4px 0 10px">
+      <div>${label} <span class="tiny">${esc(it.cat)}</span></div>
+      <div class="tiny">${S.session && S.session.left ? 'baaki '+Math.max(0,Math.ceil(S.session.left/60000))+' min' : ''}</div>
+    </div>
+    <div class="card">
+      <div class="q">${esc(it.hi)}</div>
+      <div class="q-en">${esc(it.en)}</div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn sm ghost" data-act="say-hi">🔊 Hindi</button>
+        <button class="btn sm ghost" data-act="say-en">🔊 English</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="heard ${S.phase==='listening'?'interim':''}">${heard ? esc(heard) : (S.phase==='listening' ? 'Sun raha hu…' : 'Mic dabao aur English me jawab do')}</div>
+      ${S.err ? `<p class="tiny wa" style="margin-top:8px">${esc(S.err)}</p>` : ''}
+      <button class="mic ${S.phase==='listening'?'on':''}" data-act="mic">
+        <span class="glyph">${S.phase==='listening'?'◼':'🎙'}</span>
+        <span>${S.phase==='listening'?'Band karo':'Bolo'}</span>
+      </button>
+      <details style="margin-top:12px">
+        <summary class="tiny">Mic kaam nahi kar raha? Type karo</summary>
+        <div style="margin-top:8px">
+          <input type="text" id="typed" placeholder="Yahan English me likho…" autocomplete="off">
+          <button class="btn sm ghost" data-act="submit-typed" style="margin-top:8px">Check karo</button>
+        </div>
+      </details>
+    </div>
+    ${showFix ? feedbackHTML(it, S.result, nat) : ''}
+    <div class="row" style="margin-top:4px">
+      <button class="btn ghost" data-act="skip">Skip</button>
+      <button class="btn ghost" data-act="home">Band karo</button>
+    </div>
+  `, null);
+}
+
+function feedbackHTML(it, r, nat){
+  const pct = Math.round(r.score*100);
+  const verdict = r.keyScore===0 ? 'Sawaal ka jawab nahi mila' : r.score>=0.75 ? 'Sahi jawab' : r.score>=0.45 ? 'Theek hai, thoda aur' : 'Phir se try karo';
+  const chips = it.keys.map(k => `<span class="chip ${r.hits.includes(k)?'hit':'miss'}">${esc(k.split('|')[0])}</span>`).join('');
+  const fixBlock = r.fix && r.fix.fixes.length ? `
+      <div class="lbl">Sudhaar</div>
+      <div class="fix"><div class="said">${esc(r.heard)}</div><div class="now">${esc(r.fix.text)}</div>
+        <div class="why">${esc(r.fix.fixes[0].why)}${r.fix.fixes.length>1?` (+${r.fix.fixes.length-1} aur)`:''}</div></div>` :
+      (r.score>=0.6 ? `<div class="lbl">Sudhaar</div><div class="fix"><div class="why ok">Koi common galti nahi mili. Structure theek hai.</div></div>` : '');
+  const fl = Object.keys(r.fillerCount||{});
+  return `
+    <div class="card">
+      <div class="between"><b>${verdict}</b><span class="tiny">${pct}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="lbl">Key words</div>
+      <div class="chipline">${chips}</div>
+      ${fl.length?`<p class="tiny" style="margin-top:8px">Filler: ${fl.map(f=>esc(f)+' ×'+(r.fillerCount[f])).join(', ')}</p>`:''}
+      ${fixBlock}
+      <div class="lbl">Natural tarika</div>
+      <div class="nat">
+        <div class="say">${esc(nat)}</div>
+        ${it.ans[1]?`<div class="tiny" style="margin-top:6px">${esc(it.ans[1])}</div>`:''}
+        ${it.tip?`<div class="tiny" style="margin-top:8px">💡 ${esc(it.tip)}</div>`:''}
+        <button class="btn sm ghost" data-act="say-nat" style="margin-top:10px">🔊 Suno</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost" data-act="retry">Phir bolo</button>
+        <button class="btn primary" data-act="next">Aage</button>
+      </div>
+      <p class="tiny" style="margin-top:10px">Ye sawaal wapas aayega — ${STORE.items[it.id] ? 'agle kuch min ya ghanton me' : ''}, bina bataye.</p>
+    </div>`;
+}
+
+;
+function errMsg(code){
+  switch(code){
+    case 'not-allowed': case 'service-not-allowed': return 'Mic ki permission nahi mili. Chrome me address bar ke 🔒 pe tap karo → Microphone → Allow, phir page reload karo.';
+    case 'no-speech': return 'Kuch sunai nahi diya. Mic ke paas, thoda zor se bolo.';
+    case 'audio-capture': return 'Mic nahi mila. Check karo ki koi aur app mic use nahi kar raha.';
+    case 'network': return 'Internet slow hai, ya phone me Google app band hai. Speech pehle Google ke server pe jaati hai.';
+    case 'aborted': return 'Ruk gaya. Phir bolo.';
+    default: return 'Mic error: '+code;
+  }
+}
+function render(){
+  const v = $view();
+  if(S.screen==='home') v.innerHTML = homeHTML();
+  else if(S.screen==='drill') v.innerHTML = questionHTML();
+  else if(S.screen==='review') v.innerHTML = reviewHTML();
+  else if(S.screen==='settings') v.innerHTML = settingsHTML();
+  else v.innerHTML = homeHTML();
+}
+function heardEl(){ return document.querySelector('.heard'); }
+function setHeard(t){ const el = heardEl(); if(el){ el.textContent = t || 'Sun raha hu…'; } }
+
+function autoSpeak(){
+  const it = S.cur; if(!it) return;
+  const rate = STORE.settings.rate || 0.95;
+  if(STORE.settings.promptLang==='hi' && hasVoice('hi-IN')) speak(it.hiD, 'hi-IN', rate);
+  else speak(it.en, 'en-IN', rate);
+}
+function startDrill(mins, onlyReview){
+  stopSpeak();
+  STORE.stats.sessions++; markToday(); save();
+  S.session = { end: Date.now()+mins*60000, left: mins*60000, onlyReview: !!onlyReview };
+  nextQ();
+}
+function nextQ(){
+  stopSpeak();
+  if(S.session && S.session.onlyReview){
+    const due = dueNow();
+    if(!due.length){ S.screen='home'; S.session=null; render(); return; }
+    S.cur = due[Math.floor(Math.random()*due.length)]; S.review = true;
+  } else {
+    const p = pick(); S.cur = p.item; S.review = !!p.review;
+  }
+  S.phase='idle'; S.heard=''; S.interim=''; S.result=null; S.err=''; S.screen='drill';
+  render(); autoSpeak();
+}
+function grade(heard){
+  const it = S.cur;
+  const clean = (heard||'').trim();
+  if(!clean){ S.err='Kuch sunai nahi diya. Dobara bolo.'; S.phase='idle'; render(); return; }
+  if(/[\u0900-\u097F]/.test(clean)){ S.heard=clean; S.err='Tumne Hindi me bola. English me try karo — adhoora bhi chalega.'; S.phase='idle'; render(); return; }
+  const r = score(it, clean);
+  r.heard = clean; r.fix = applyRules(clean); r.fillerCount = fillers(clean);
+  S.result = r; S.heard = clean; S.phase='graded'; S.err = r.words<3 ? 'Bahut chhota jawab tha. Agli baar poora sentence bolo.' : '';
+  record(it.id, r.score);
+  if(S.session) S.session.left = S.session.end - Date.now();
+  render();
+  try{ const fb=document.querySelector('.card:last-of-type'); }catch(e){}
+  const nice = r.score>=0.75 ? 'Nice.' : '';
+  if(nice) speak(nice, 'en-IN', 1);
+}
+function listen(){
+  if(!SR){ S.err='Is browser me voice input nahi hai. Neeche type karke bolo.'; render(); return; }
+  if(S.listening){ try{ S.recog.stop(); }catch(e){} return; }
+  stopSpeak();
+  let finalText='', interimText='';
+  try{
+    const r = new SR();
+    r.lang = 'en-IN'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    S.recog = r; S.listening = true; S.phase='listening'; S.err=''; S.interim='';
+    render(); setHeard('');
+    r.onresult = e => {
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const res = e.results[i];
+        if(res.isFinal) finalText += res[0].transcript + ' ';
+        else interimText += res[0].transcript;
+      }
+      S.interim = (finalText || interimText).trim();
+      setHeard(S.interim);
+    };
+    r.onerror = e => { S.err = errMsg(e.error); S.listening=false; S.phase='idle'; render(); };
+    r.onend = () => {
+      S.listening = false;
+      const t = (finalText || interimText || '').trim();
+      if(t) grade(t);
+      else { S.phase='idle'; if(!S.err) S.err='Kuch sunai nahi diya. Mic ke paas bolo.'; render(); }
+    };
+    r.start();
+  }catch(e){
+    S.listening=false; S.phase='idle'; S.err='Mic start nahi hua. Type karke bolo.'; render();
+  }
+}
+function reviewHTML(){
+  const rows = ITEMS.map(i=>({i, s:STORE.items[i.id]})).filter(x=>x.s&&x.s.seen)
+    .sort((a,b)=>(a.s.due||0)-(b.s.due||0));
+  const now = Date.now();
+  const list = rows.length ? rows.map(x=>{
+    const mins = Math.round(((x.s.due||0)-now)/60000);
+    const when = mins<=0 ? '<span class="ok">ab due</span>' : mins<60 ? 'jaldi' : mins<600 ? 'aaj' : mins<2880 ? 'kal' : 'is hafte';
+    return `<div class="item"><div class="t">${esc(x.i.hi)}</div>
+      <div class="tiny">${esc(x.i.en)}</div>
+      <div class="tiny" style="margin-top:4px">level ${x.s.box} · ${when} · best ${Math.round((x.s.best||0)*100)}%</div></div>`;
+  }).join('') : '<p class="muted">Abhi kuch nahi. Pehle ek drill karo.</p>';
+  return shell(`
+    <h1 style="margin:6px 0 12px">Reviews</h1>
+    <p class="muted">Har sawaal ka apna time hai. Jo due hai wo pehle aayega, aur drill ke beech me bina bataye aa sakta hai.</p>
+    <button class="btn primary" data-act="review" ${dueCount()?'':'disabled'} style="margin:12px 0">${dueCount()? dueCount()+' due — review karo' : 'Kuch due nahi'}</button>
+    <div class="list">${list}</div>
+  `, 'review');
+}
+function settingsHTML(){
+  const rate = STORE.settings.rate || 0.95;
+  const srOk = !!SR, sec = window.isSecureContext;
+  const enV = pickVoice('en-IN'), hiV = pickVoice('hi-IN');
+  return shell(`
+    <h1 style="margin:6px 0 12px">Setup</h1>
+    <div class="card">
+      <h2>Bolne ki speed</h2>
+      <input type="range" id="rate" min="0.7" max="1.15" step="0.05" value="${rate}" style="width:100%">
+      <p class="tiny" id="rateval">${rate.toFixed(2)}×</p>
+      <h2 style="margin-top:14px">Sawaal kis bhasha me sunein</h2>
+      <div class="row">
+        <button class="btn sm ${STORE.settings.promptLang==='hi'?'primary':'ghost'}" data-act="lang-hi">Hindi</button>
+        <button class="btn sm ${STORE.settings.promptLang==='en'?'primary':'ghost'}" data-act="lang-en">English</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Phone check</h2>
+      <div class="kv"><span>HTTPS (mic ke liye zaroori)</span><span class="v ${sec?'ok':'no'}">${sec?'haan':'nahi'}</span></div>
+      <div class="kv"><span>Voice input (speech recognition)</span><span class="v ${srOk?'ok':'no'}">${srOk?'available':'nahi'}</span></div>
+      <div class="kv"><span>Voice output (text to speech)</span><span class="v ${TTS?'ok':'no'}">${TTS?'available':'nahi'}</span></div>
+      <div class="kv"><span>English voice</span><span class="v">${enV? esc(enV.name)+' ('+esc(enV.lang)+')' : 'default'}</span></div>
+      <div class="kv"><span>Hindi voice</span><span class="v">${hiV? esc(hiV.name)+' ('+esc(hiV.lang)+')' : 'nahi mila — English me sunaunga'}</span></div>
+      <div class="kv"><span>Voices mili</span><span class="v">${VOICES.length}</span></div>
+      <button class="btn ghost" data-act="voice-test" style="margin-top:12px">🔊 Awaaz test karo</button>
+    </div>
+    <div class="card">
+      <h2>App ke baare me</h2>
+      <p class="tiny">${ITEMS.length} sawaal, 8 topic. Sudhaar 45 common Indian-English galtiyon ke rules se hota hai — poora grammar checker nahi hai. Tumhara data sirf is phone me rehta hai (browser storage). Koi account nahi, koi server nahi.</p>
+      <button class="btn ghost" data-act="reset" style="margin-top:10px">Progress reset karo</button>
+    </div>
+  `, 'settings');
+}
+
+// ---------- events ----------
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if(!b) return;
+  const act = b.dataset.act;
+  if(act==='start') startDrill(5);
+  else if(act==='review') startDrill(5, true);
+  else if(act==='next') nextQ();
+  else if(act==='skip') nextQ();
+  else if(act==='retry'){ S.phase='idle'; S.heard=''; S.result=null; S.err=''; render(); }
+  else if(act==='mic') listen();
+  else if(act==='say-hi') speak(S.cur.hiD, 'hi-IN', STORE.settings.rate||0.95);
+  else if(act==='say-en') speak(S.cur.en, 'en-IN', STORE.settings.rate||0.95);
+  else if(act==='say-nat') speak(S.cur.ans[0], 'en-IN', (STORE.settings.rate||0.95));
+  else if(act==='home'){ stopSpeak(); try{ S.recog&&S.recog.abort(); }catch(e){} S.session=null; S.screen='home'; render(); }
+  else if(act==='tab-home'){ S.screen='home'; S.session=null; render(); }
+  else if(act==='tab-review'){ S.screen='review'; render(); }
+  else if(act==='tab-settings'){ S.screen='settings'; render(); }
+  else if(act==='lang-hi'){ STORE.settings.promptLang='hi'; save(); render(); }
+  else if(act==='lang-en'){ STORE.settings.promptLang='en'; save(); render(); }
+  else if(act==='voice-test'){ speak('Hello. I am your English practice partner. Let us begin.', 'en-IN', STORE.settings.rate||0.95); }
+  else if(act==='reset'){ if(confirm('Progress delete kar dein?')){ STORE.items={}; STORE.stats={answers:0,sessions:0,started:0}; save(); render(); } }
+  else if(act==='submit-typed'){ const t = (document.getElementById('typed')||{}).value || ''; if(t.trim()) grade(t); }
+});
+document.addEventListener('input', ev => {
+  if(ev.target.id==='rate'){ STORE.settings.rate = parseFloat(ev.target.value); save();
+    const l = document.getElementById('rateval'); if(l) l.textContent = STORE.settings.rate.toFixed(2)+'×'; }
+});
+document.addEventListener('keydown', ev => {
+  if(ev.target.id==='typed' && ev.key==='Enter'){ const t = ev.target.value || ''; if(t.trim()) grade(t); }
+});
+
+load(); render();
+window.__bol = { S, STORE, ITEMS, pick, score, applyRules, dueNow, startDrill, grade, speak, hasVoice, pickVoice, SR, VOICES };
+</script>
+<script>
+if('serviceWorker' in navigator){ addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+</script>
+</body>
+</html>
